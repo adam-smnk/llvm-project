@@ -1723,6 +1723,17 @@ SmallVector<StringRef> ScaledContractionOp::getTraitAttrNames() {
                                 getFastmathAttrName()};
 }
 
+std::optional<SmallVector<int64_t, 4>>
+ScaledContractionOp::getIterationShapeToUnroll() {
+  return llvm::to_vector<4>(getStaticLoopRanges());
+}
+
+std::optional<SmallVector<int64_t>>
+ScaledContractionOp::getDefaultUnrollTargetShape() {
+  // Valid tiles depend on the block sizes, which a fixed shape cannot respect.
+  return std::nullopt;
+}
+
 // Returns `true` if `index` is either within [0, maxIndex) or equal to
 // `poisonValue`.
 static bool isValidPositiveIndexOrPoison(int64_t index, int64_t poisonValue,

@@ -280,7 +280,8 @@ def Vector_ScaledContractionOp :
       IndexingMapOpInterface,
       Pure,
       AllTypesMatch<["acc", "result"]>,
-      DeclareOpInterfaceMethods<ArithFastMathInterface>
+      DeclareOpInterfaceMethods<ArithFastMathInterface>,
+      DeclareOpInterfaceMethods<VectorUnrollOpInterface, ["getIterationShapeToUnroll", "getDefaultUnrollTargetShape"]>
     ]>,
     Arguments<(ins AnyVectorOfNonZeroRankNonI0Elem:$lhs,
                AnyFloatOrVectorOfFloat:$lhs_scale,
